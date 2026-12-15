@@ -1,0 +1,4 @@
+# Berkas unggahan tidak boleh dijalankan sebagai PHP
+php_flag engine off
+RemoveHandler .php .phtml .php5
+Options -Indexes
