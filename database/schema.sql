@@ -19,7 +19,7 @@ CREATE TABLE users (
   email VARCHAR(100) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('mahasiswa','dosen','admin') NOT NULL DEFAULT 'mahasiswa',
-  nim_nip VARCHAR(30) NULL,
+  nim_nip VARCHAR(30) NULL UNIQUE,   -- NULL boleh banyak (mis. admin)
   prodi VARCHAR(100) NULL,
   foto VARCHAR(255) NULL,
   status ENUM('aktif','nonaktif') NOT NULL DEFAULT 'aktif',

@@ -29,6 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors && query_one('SELECT id FROM users WHERE email = ?', [$email])) {
         $errors[] = 'Email sudah terdaftar.';
     }
+    if (!$errors && query_one('SELECT id FROM users WHERE nim_nip = ?', [$nim_nip])) {
+        $errors[] = 'NIM/NIP sudah terdaftar.';
+    }
 
     if ($errors) {
         old_set($_POST);
