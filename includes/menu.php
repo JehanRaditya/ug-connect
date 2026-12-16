@@ -20,11 +20,11 @@ function menu_items(string $role): array
         'admin' => [
             ['Dashboard',        'admin/dashboard.php'],
             ['Kelola Pengguna',  'admin/users.php'],
-            ['Akademik',         'admin/akademik.php'],
-            ['Pengumuman',       'admin/pengumuman.php'],
-            ['Event',            'admin/event.php'],
+            ['Kelola Akademik',  'admin/akademik.php'],
+            ['Kelola Pengumuman','admin/pengumuman.php'],
+            ['Kelola Event',    'admin/event.php'],
             ['Moderasi',         'admin/moderasi.php'],
-            ['Transaksi',        'admin/transaksi.php'],
+            ['Laporan Transaksi','admin/transaksi.php'],
             ['Pengaturan',       'admin/settings.php'],
         ],
         'dosen' => array_merge([

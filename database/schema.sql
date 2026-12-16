@@ -152,7 +152,12 @@ CREATE TABLE event (
   lokasi VARCHAR(150) NULL,
   kuota INT NOT NULL DEFAULT 0,
   harga INT NOT NULL DEFAULT 0,
-  status ENUM('menunggu','disetujui','ditolak') NOT NULL DEFAULT 'menunggu',
+  organisasi VARCHAR(100) NULL,        -- nama organisasi penyelenggara (BEM, HIMA, dst.)
+  persyaratan TEXT NULL,               -- syarat peserta
+  nama_pic VARCHAR(100) NULL,          -- penanggung jawab acara
+  kontak_pic VARCHAR(50) NULL,
+  catatan_admin TEXT NULL,             -- alasan revisi/penolakan dari admin
+  status ENUM('menunggu','perlu_revisi','disetujui','ditolak') NOT NULL DEFAULT 'menunggu',
   FOREIGN KEY (penyelenggara_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
@@ -161,6 +166,7 @@ CREATE TABLE pendaftaran_event (
   event_id INT NOT NULL,
   user_id INT NOT NULL,
   status_bayar ENUM('gratis','menunggu','lunas') NOT NULL DEFAULT 'gratis',
+  kehadiran ENUM('belum','hadir','tidak_hadir') NOT NULL DEFAULT 'belum',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_daftar (event_id, user_id),
   FOREIGN KEY (event_id) REFERENCES event(id) ON DELETE CASCADE,

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dupe = query_one('SELECT id FROM users WHERE email = ? AND id <> ?', [$email, $id]);
     if ($dupe) $errors[] = 'Email sudah dipakai pengguna lain.';
     if ($nim !== '' && query_one('SELECT id FROM users WHERE nim_nip = ? AND id <> ?', [$nim, $id])) {
-        $errors[] = 'NIM/NIP sudah dipakai pengguna lain.';
+        $errors[] = 'NPM/NIP sudah dipakai pengguna lain.';
     }
 
     if ($errors) {
@@ -78,7 +78,7 @@ require __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
       </select>
     </label>
-    <label>NIM / NIP <input name="nim_nip" value="<?= $v('nim_nip') ?>"></label>
+    <label>NPM / NIP <input name="nim_nip" value="<?= $v('nim_nip') ?>"></label>
     <label>Program studi <input name="prodi" value="<?= $v('prodi') ?>"></label>
     <label>Kata sandi <?= $edit ? '(kosongkan jika tidak diubah)' : '' ?>
       <input type="password" name="password" <?= $edit ? '' : 'required' ?>>
