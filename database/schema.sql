@@ -19,7 +19,7 @@ CREATE TABLE users (
   email VARCHAR(100) NOT NULL UNIQUE,
   password_hash VARCHAR(255) NOT NULL,
   role ENUM('mahasiswa','dosen','admin') NOT NULL DEFAULT 'mahasiswa',
-  nim_nip VARCHAR(30) NULL,
+  nim_nip VARCHAR(30) NULL UNIQUE,   -- NULL boleh banyak (mis. admin)
   prodi VARCHAR(100) NULL,
   foto VARCHAR(255) NULL,
   status ENUM('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
@@ -152,7 +152,12 @@ CREATE TABLE event (
   lokasi VARCHAR(150) NULL,
   kuota INT NOT NULL DEFAULT 0,
   harga INT NOT NULL DEFAULT 0,
-  status ENUM('menunggu','disetujui','ditolak') NOT NULL DEFAULT 'menunggu',
+  organisasi VARCHAR(100) NULL,        -- nama organisasi penyelenggara (BEM, HIMA, dst.)
+  persyaratan TEXT NULL,               -- syarat peserta
+  nama_pic VARCHAR(100) NULL,          -- penanggung jawab acara
+  kontak_pic VARCHAR(50) NULL,
+  catatan_admin TEXT NULL,             -- alasan revisi/penolakan dari admin
+  status ENUM('menunggu','perlu_revisi','disetujui','ditolak') NOT NULL DEFAULT 'menunggu',
   FOREIGN KEY (penyelenggara_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
