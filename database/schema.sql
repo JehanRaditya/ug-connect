@@ -166,6 +166,7 @@ CREATE TABLE pendaftaran_event (
   event_id INT NOT NULL,
   user_id INT NOT NULL,
   status_bayar ENUM('gratis','menunggu','lunas') NOT NULL DEFAULT 'gratis',
+  kehadiran ENUM('belum','hadir','tidak_hadir') NOT NULL DEFAULT 'belum',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_daftar (event_id, user_id),
   FOREIGN KEY (event_id) REFERENCES event(id) ON DELETE CASCADE,

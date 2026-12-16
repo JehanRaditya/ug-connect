@@ -29,14 +29,14 @@ require __DIR__ . '/../includes/header.php';
 <h2>Kelola Pengguna</h2>
 <div class="card">
   <form method="get" style="display:flex;gap:8px">
-    <input name="q" placeholder="Cari nama, email, atau NIM/NIP" value="<?= e($q) ?>">
+    <input name="q" placeholder="Cari nama, email, atau NPM/NIP" value="<?= e($q) ?>">
     <button type="submit" style="margin:0">Cari</button>
   </form>
   <a class="btn" href="<?= e(url('admin/user_form.php')) ?>">+ Tambah pengguna</a>
 </div>
 <div class="card" style="overflow-x:auto">
   <table>
-    <tr><th>Nama</th><th>Email</th><th>Peran</th><th>NIM/NIP</th><th>Status</th><th>Aksi</th></tr>
+    <tr><th>Nama</th><th>Email</th><th>Peran</th><th>NPM/NIP</th><th>Status</th><th>Aksi</th></tr>
     <?php foreach ($users as $u): ?>
       <tr>
         <td><?= e($u['nama']) ?></td>

@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
-require_role('admin');
+$me = require_role('admin');
 
 $id   = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
 $edit = $id > 0 ? query_one('SELECT * FROM users WHERE id = ?', [$id]) : null;
@@ -22,11 +22,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($nama === '' || mb_strlen($nama) > 100)                        $errors[] = 'Nama wajib diisi.';
     if (!valid_email($email))                                          $errors[] = 'Email tidak valid.';
     if (!in_array($role, ['mahasiswa', 'dosen', 'admin'], true))       $errors[] = 'Peran tidak valid.';
+    if ($edit !== null && $id === $me['id'] && $role !== $edit['role'])
+        $errors[] = 'Anda tidak bisa mengubah peran akun sendiri (agar tidak terkunci dari admin).';
     if ($edit === null && !valid_password($pw))                        $errors[] = 'Kata sandi minimal 8 karakter, berisi huruf dan angka.';
     if ($edit !== null && $pw !== '' && !valid_password($pw))          $errors[] = 'Kata sandi baru minimal 8 karakter, berisi huruf dan angka.';
 
     $dupe = query_one('SELECT id FROM users WHERE email = ? AND id <> ?', [$email, $id]);
     if ($dupe) $errors[] = 'Email sudah dipakai pengguna lain.';
+    if ($nim !== '' && query_one('SELECT id FROM users WHERE nim_nip = ? AND id <> ?', [$nim, $id])) {
+        $errors[] = 'NPM/NIP sudah dipakai pengguna lain.';
+    }
 
     if ($errors) {
         old_set($_POST);
@@ -73,7 +78,7 @@ require __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
       </select>
     </label>
-    <label>NIM / NIP <input name="nim_nip" value="<?= $v('nim_nip') ?>"></label>
+    <label>NPM / NIP <input name="nim_nip" value="<?= $v('nim_nip') ?>"></label>
     <label>Program studi <input name="prodi" value="<?= $v('prodi') ?>"></label>
     <label>Kata sandi <?= $edit ? '(kosongkan jika tidak diubah)' : '' ?>
       <input type="password" name="password" <?= $edit ? '' : 'required' ?>>
