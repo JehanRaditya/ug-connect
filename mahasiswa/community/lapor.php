@@ -6,16 +6,22 @@ $jenis = $_GET['jenis'] ?? '';
 $id    = (int) ($_GET['id'] ?? 0);
 
 // Pastikan yang dilaporkan benar-benar ada
-$target = null;
+$sc_target = null;
 if ($jenis === 'post') {
-    $target = query_one('SELECT id AS post_id, judul AS cuplikan FROM post WHERE id = ?', [$id]);
+    $sc_target = query_one('SELECT id AS post_id, judul AS cuplikan FROM post WHERE id = ?', [$id]);
+} elseif ($jenis === 'grup') {
+    $sc_target = query_one('SELECT id AS grup_id, nama AS cuplikan FROM grup WHERE id = ?', [$id]);
 } elseif ($jenis === 'balasan') {
-    $target = query_one('SELECT post_id, isi AS cuplikan FROM balasan WHERE id = ?', [$id]);
+    $sc_target = query_one('SELECT post_id, isi AS cuplikan FROM balasan WHERE id = ?', [$id]);
 }
-if ($target === null) {
+if ($sc_target === null) {
     flash_set('error', 'Konten tidak ditemukan.');
-    redirect('mahasiswa/community/community.php');
+    redirect('mahasiswa/community/main.php');
 }
+
+$kembali = 'mahasiswa/community/' . ($jenis === 'grup'
+    ? 'grup_lihat.php?id=' . $id
+    : 'diskusi.php?id=' . (int) $sc_target['post_id']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -37,22 +43,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
     }
     flash_set('success', 'Laporan sudah dikirim ke admin.');
-    redirect('mahasiswa/community/diskusi.php?id=' . (int) $target['post_id']);
+    redirect($kembali);
 }
 
 $page_title = 'Laporkan';
 require __DIR__ . '/../../includes/header.php';
 ?>
 <div class="card">
-  <h2>Laporkan <?= $jenis === 'post' ? 'diskusi' : 'balasan' ?></h2>
-  <p>"<?= e(mb_strimwidth($target['cuplikan'], 0, 100, '...')) ?>"</p>
+  <h2>Laporkan <?= ['post' => 'diskusi', 'balasan' => 'balasan', 'grup' => 'grup'][$jenis] ?></h2>
+  <p>"<?= e(mb_strimwidth($sc_target['cuplikan'], 0, 100, '...')) ?>"</p>
   <form method="post">
     <?= csrf_field() ?>
     <label>Alasan
       <input name="alasan" maxlength="255" required>
     </label>
     <button type="submit">Kirim laporan</button>
-    <a href="<?= e(url('mahasiswa/community/diskusi.php?id=' . (int) $target['post_id'])) ?>">Batal</a>
+    <a href="<?= e(url($kembali)) ?>">Batal</a>
   </form>
 </div>
 <?php require __DIR__ . '/../../includes/footer.php'; ?>

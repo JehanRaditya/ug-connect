@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../../includes/auth.php';
 $me = require_role('mahasiswa');
 
-$halaman = 'mahasiswa/community/community.php';
+$halaman = 'mahasiswa/community/main.php';
 $kategori_list = ['Umum', 'Basis Data', 'IMK', 'Riset Operasi', 'Sistem Operasi'];
 
 // Proses tombol gabung / keluar grup
@@ -129,7 +129,8 @@ require __DIR__ . '/../../includes/header.php';
         <?= csrf_field() ?>
         <input type="hidden" name="grup_id" value="<?= (int) $g['id'] ?>">
         <button type="submit" name="aksi" class="sc-btn <?= $g['sudah'] ? 'sc-joined' : '' ?>" value="<?= $g['sudah'] ? 'keluar' : 'gabung' ?>"><?= $g['sudah'] ? 'Terdaftar' : 'Gabung kelompok' ?></button>
-      </form>
+            </form>
+      <a href="<?= e(url('mahasiswa/community/lapor.php?jenis=grup&id=' . (int) $g['id'])) ?>" style="display:block;text-align:center;margin-top:6px">Laporkan</a>
     </div>
   <?php endforeach; ?>
   </div>

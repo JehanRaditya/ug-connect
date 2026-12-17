@@ -17,7 +17,7 @@ require __DIR__ . '/../../includes/header.php';
 ?>
 <link rel="stylesheet" href="<?= e(url('mahasiswa/community/community.css')) ?>">
 <div class="sc">
-  <p><a href="<?= e(url('mahasiswa/community/community.php')) ?>">&larr; Kembali</a></p>
+    <p><a href="<?= e(url('mahasiswa/community/main.php')) ?>">&larr; Kembali</a></p>
   <section class="sc-box" id="grup">
     <h3>Semua grup belajar (<?= count($sc_grup) ?>)</h3>
     <div class="sc-groups">
@@ -26,7 +26,7 @@ require __DIR__ . '/../../includes/header.php';
         <strong><a href="<?= e(url('mahasiswa/community/grup_lihat.php?id=' . (int) $g['id'])) ?>"><?= e($g['nama']) ?></a></strong>
         <span><?= (int) $g['jumlah'] ?> anggota<?= $g['sudah'] ? ' · Sudah bergabung' : '' ?></span>
         <p><?= e((string) $g['deskripsi']) ?></p>
-        <form method="post" action="<?= e(url('mahasiswa/community/community.php')) ?>" <?php if ($g['sudah']): ?>onsubmit="return confirm('Keluar dari grup ini?')"<?php endif; ?>>
+        <form method="post" action="<?= e(url('mahasiswa/community/main.php')) ?>" <?php if ($g['sudah']): ?>onsubmit="return confirm('Keluar dari grup ini?')"<?php endif; ?>>
           <?= csrf_field() ?>
           <input type="hidden" name="grup_id" value="<?= (int) $g['id'] ?>">
           <button type="submit" name="aksi" class="sc-btn <?= $g['sudah'] ? 'sc-joined' : '' ?>" value="<?= $g['sudah'] ? 'keluar' : 'gabung' ?>"><?= $g['sudah'] ? 'Terdaftar' : 'Gabung kelompok' ?></button>
