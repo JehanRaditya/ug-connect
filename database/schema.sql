@@ -215,11 +215,12 @@ CREATE TABLE balasan (
 CREATE TABLE laporan (
   id INT AUTO_INCREMENT PRIMARY KEY,
   pelapor_id INT NOT NULL,
-  jenis ENUM('post','balasan') NOT NULL,
+  jenis ENUM('post','balasan','produk','grup') NOT NULL,
   target_id INT NOT NULL,
   alasan VARCHAR(255) NOT NULL,
-  status ENUM('baru','diabaikan','dihapus','diperingatkan') NOT NULL DEFAULT 'baru',
+  status ENUM('baru','ditinjau','diabaikan','dihapus','diperingatkan') NOT NULL DEFAULT 'baru',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  ditangani_pada DATETIME NULL,
   FOREIGN KEY (pelapor_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
