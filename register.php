@@ -23,11 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($nama === '' || mb_strlen($nama) > 100)        $errors[] = 'Nama wajib diisi (maksimal 100 karakter).';
     if (!valid_email($email))                          $errors[] = 'Format email tidak valid.';
     if (!in_array($role, ['mahasiswa', 'dosen'], true)) $errors[] = 'Peran tidak valid.';   // admin TIDAK bisa daftar sendiri
-    if ($nim_nip === '' || mb_strlen($nim_nip) > 30)   $errors[] = 'NIM/NIP wajib diisi.';
+    if ($nim_nip === '' || mb_strlen($nim_nip) > 30)   $errors[] = 'NPM/NIP wajib diisi.';
     if (!valid_password($pw))                          $errors[] = 'Kata sandi minimal 8 karakter, berisi huruf dan angka.';
     if ($pw !== $pw2)                                  $errors[] = 'Konfirmasi kata sandi tidak sama.';
     if (!$errors && query_one('SELECT id FROM users WHERE email = ?', [$email])) {
         $errors[] = 'Email sudah terdaftar.';
+    }
+    if (!$errors && query_one('SELECT id FROM users WHERE nim_nip = ?', [$nim_nip])) {
+        $errors[] = 'NPM/NIP sudah terdaftar.';
     }
 
     if ($errors) {
@@ -60,7 +63,7 @@ require __DIR__ . '/includes/header.php';
         <option value="dosen" <?= old('role') === 'dosen' ? 'selected' : '' ?>>Dosen</option>
       </select>
     </label>
-    <label>NIM / NIP <input name="nim_nip" value="<?= old('nim_nip') ?>" required></label>
+    <label>NPM / NIP <input name="nim_nip" value="<?= old('nim_nip') ?>" required></label>
     <label>Kata sandi <input type="password" name="password" required></label>
     <label>Ulangi kata sandi <input type="password" name="password2" required></label>
     <button type="submit">Daftar</button>

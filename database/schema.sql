@@ -166,6 +166,7 @@ CREATE TABLE pendaftaran_event (
   event_id INT NOT NULL,
   user_id INT NOT NULL,
   status_bayar ENUM('gratis','menunggu','lunas') NOT NULL DEFAULT 'gratis',
+  kehadiran ENUM('belum','hadir','tidak_hadir') NOT NULL DEFAULT 'belum',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_daftar (event_id, user_id),
   FOREIGN KEY (event_id) REFERENCES event(id) ON DELETE CASCADE,
@@ -214,11 +215,12 @@ CREATE TABLE balasan (
 CREATE TABLE laporan (
   id INT AUTO_INCREMENT PRIMARY KEY,
   pelapor_id INT NOT NULL,
-  jenis ENUM('post','balasan') NOT NULL,
+  jenis ENUM('post','balasan','produk','grup') NOT NULL,
   target_id INT NOT NULL,
   alasan VARCHAR(255) NOT NULL,
-  status ENUM('baru','diabaikan','dihapus','diperingatkan') NOT NULL DEFAULT 'baru',
+  status ENUM('baru','ditinjau','diabaikan','dihapus','diperingatkan') NOT NULL DEFAULT 'baru',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  ditangani_pada DATETIME NULL,
   FOREIGN KEY (pelapor_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 

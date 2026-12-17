@@ -2,6 +2,7 @@
 // Layout SEMENTARA. Nomor 1 (UI/UX) akan mengganti file ini dengan layout asli.
 // Sebelum include, set: $page_title = 'Judul Halaman';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/menu.php';
 $me = current_user();
 $flash = flash_get();
 ?>
@@ -13,7 +14,7 @@ $flash = flash_get();
   <title><?= e($page_title ?? 'UG Connect') ?> - <?= e(get_setting('nama_situs', 'UG Connect')) ?></title>
   <style>
     body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
-    nav { background: #1f3a68; color: #fff; padding: 12px 24px; display: flex; gap: 16px; align-items: center; }
+    nav { background: #1f3a68; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
     nav a { color: #fff; text-decoration: none; }
     nav .spacer { flex: 1; }
     main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
@@ -35,11 +36,9 @@ $flash = flash_get();
 <nav>
   <strong>UG Connect</strong>
   <?php if ($me): ?>
-    <a href="<?= e(url(dashboard_path($me['role']))) ?>">Dashboard</a>
-    <?php if ($me['role'] === 'admin'): ?>
-      <a href="<?= e(url('admin/users.php')) ?>">Kelola Pengguna</a>
-      <a href="<?= e(url('admin/settings.php')) ?>">Pengaturan</a>
-    <?php endif; ?>
+    <?php foreach (menu_items($me['role']) as [$label, $path]): ?>
+      <a href="<?= e(url($path)) ?>"><?= e($label) ?></a>
+    <?php endforeach; ?>
     <span class="spacer"></span>
     <span><?= e($me['nama']) ?> (<?= e($me['role']) ?>)</span>
     <form method="post" action="<?= e(url('logout.php')) ?>" style="margin:0">
