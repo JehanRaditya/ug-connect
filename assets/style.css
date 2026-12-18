@@ -69,3 +69,172 @@ th{background:var(--ungu-pucat);color:var(--ungu)}
   .sidebar form .btn{margin-top:4px}
   .topbar,.konten{padding-left:16px;padding-right:16px}
 }
+
+/* ===== MARKETPLACE (ug-connect-fitur-ui-frontend) ===== */
+.mp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.mp-header p { margin: 4px 0 0; color: var(--teks-redup); }
+.mp-header-aksi { display: flex; align-items: center; gap: 10px; }
+.mp-header-aksi .btn { margin-top: 0; }
+
+.mp-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--ungu-muda);
+  border-radius: var(--radius);
+  background: var(--putih);
+  color: var(--ungu);
+  text-decoration: none;
+  font-size: 18px;
+}
+.mp-cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--ungu);
+  color: var(--putih);
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.mp-search {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+.mp-search input { margin-top: 0; }
+.mp-search button { margin-top: 0; white-space: nowrap; }
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.mp-card {
+  background: var(--putih);
+  border: 1px solid var(--ungu-muda);
+  border-radius: var(--radius-besar);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mp-thumb {
+  height: 150px;
+  border-radius: var(--radius);
+  background: var(--ungu-muda);
+  color: var(--ungu);
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  overflow: hidden;
+}
+.mp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.mp-card h3 { margin: 0; font-size: 16px; }
+.mp-penjual { font-size: 13px; color: var(--teks-redup); }
+.mp-harga { font-size: 17px; font-weight: 800; color: var(--teks); }
+.mp-card .btn { width: 100%; text-align: center; margin-top: auto; }
+
+.mp-breadcrumb { font-size: 13px; color: var(--teks-redup); margin-bottom: 16px; }
+.mp-detail {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.mp-detail-img {
+  height: 320px;
+  border-radius: var(--radius-besar);
+  background: var(--ungu-muda);
+  color: var(--ungu);
+  display: grid;
+  place-items: center;
+  font-size: 72px;
+  overflow: hidden;
+}
+.mp-detail-img img { width: 100%; height: 100%; object-fit: cover; }
+.mp-seller-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--ungu-muda);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin: 16px 0;
+  background: var(--putih);
+}
+.mp-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 10px;
+}
+.mp-qty button {
+  margin-top: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--putih);
+  color: var(--ungu);
+  border: 1px solid var(--ungu-muda);
+}
+.mp-qty span { min-width: 24px; text-align: center; font-weight: 700; }
+.mp-detail-aksi { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.mp-detail-aksi button { flex: 1; margin-top: 0; min-width: 160px; }
+
+.mp-checkout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.mp-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ungu-muda);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--putih);
+}
+.mp-option:has(input:checked) {
+  border-color: var(--ungu);
+  background: var(--ungu-pucat);
+}
+.mp-sum-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.mp-sum-total {
+  border-top: 1px solid var(--ungu-muda);
+  margin-top: 12px;
+  padding-top: 12px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .mp-detail, .mp-checkout { grid-template-columns: 1fr; }
+}
