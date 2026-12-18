@@ -20,15 +20,16 @@ INSERT INTO mata_kuliah (kode, nama, sks, semester) VALUES
 ('SI101', 'Pemrograman Web', 3, 3),
 ('SI102', 'Basis Data',      3, 3);
 
-INSERT INTO kelas (mata_kuliah_id, dosen_id, nama_kelas, tahun_ajaran, semester) VALUES
-(1, 2, 'A', '2026/2027', 'ganjil'),
-(2, 2, 'A', '2026/2027', 'ganjil');
+INSERT INTO kelas (mata_kuliah_id, dosen_id, kode_kelas, tahun_ajaran, semester) VALUES
+(1, 2, '3SI01', '2026/2027', 'ganjil'),
+(2, 2, '3SI02', '2026/2027', 'ganjil');
 
 INSERT INTO jadwal (kelas_id, hari, jam_mulai, jam_selesai, ruang) VALUES
 (1, 'Senin', '08:00:00', '10:30:00', 'Lab 1'),
 (2, 'Rabu',  '13:00:00', '15:30:00', 'R. 204');
 
-INSERT INTO krs (mahasiswa_id, kelas_id) VALUES (3,1),(3,2),(4,1);
+INSERT INTO krs (mahasiswa_id, kelas_id, tahun_ajaran, semester) VALUES
+(3,1,'2026/2027','ganjil'),(3,2,'2026/2027','ganjil'),(4,1,'2026/2027','ganjil');
 
 -- Data contoh event (untuk nomor 5). Tanggal sengaja dibuat setelah/sebelum akhir 2026
 -- agar ada contoh tab Aktif (disetujui, belum lewat) dan Selesai (disetujui, sudah lewat).
