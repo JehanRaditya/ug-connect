@@ -31,35 +31,37 @@ function inisial(string $nama): string
 }
 
 /** Mengembalikan daftar menu per peran: [label, target_path, ikon]
- * Target berupa folder otomatis mengecek main.php di dalamnya; file .php langsung dicek filenya.
+ * Target berupa folder (akhiran /) otomatis mengecek main.php di dalamnya; target berakhiran .php
+ * langsung dicek filenya. Alamat harus sama persis dengan file milik tiap modul (lihat docs/ROUTES.md).
+ * Dipegang nomor 2; pemilik modul yang mengubah nama halaman wajib memberi tahu nomor 2.
  */
 function menu_items(string $role): array
 {
     return match ($role) {
         'admin' => [
-            ['Dashboard',         'admin/dashboard/',  'grid'],
-            ['Kelola Pengguna',   'admin/users/',      'users'],
+            ['Dashboard',         'admin/dashboard.php',  'grid'],
+            ['Kelola Pengguna',   'admin/users.php',      'users'],
             ['Kelola Akademik',   'admin/akademik/',   'message-square'],
             ['Kelola Pengumuman', 'admin/pengumuman/', 'bell'],
-            ['Kelola Event',      'admin/event/',      'calendar'],
+            ['Kelola Event',      'admin/event.php',      'calendar'],
             ['Moderasi',          'admin/moderasi/',   'shield'],
             ['Laporan Transaksi', 'admin/laporan/',    'bar-chart'],
-            ['Pengaturan',        'admin/settings/',   'settings'],
+            ['Pengaturan',        'admin/settings.php',   'settings'],
         ],
         'dosen' => [
-            ['Dashboard',        'dosen/dashboard/', 'grid'],
-            ['Kelas Saya',       'dosen/kelas/',     'users'],
-            ['Materi dan Tugas', 'dosen/materi/',    'message-square'],
-            ['Penilaian',        'dosen/penilaian/', 'check-square'],
+            ['Dashboard',        'dosen/dashboard.php', 'grid'],
+            ['Kelas Saya',       'dosen/kelas.php',     'users'],
+            ['Materi dan Tugas', 'dosen/materi.php',    'message-square'],
+            ['Penilaian',        'dosen/penilaian.php', 'check-square'],
             ['Presensi',         'dosen/presensi/',  'calendar'],
             ['Profile',          'profile.php',      'user'],
         ],
         default => [
-            ['Dashboard',         'mahasiswa/dashboard/',   'grid'],
+            ['Dashboard',         'mahasiswa/dashboard.php',   'grid'],
             ['Akademik',          'mahasiswa/akademik/',    'message-square'],
-            ['Learning Center',   'mahasiswa/learning/',    'play-circle'],
+            ['Learning Center',   'mahasiswa/learning.php',    'play-circle'],
             ['Smart Planner',     'mahasiswa/planner/',     'calendar'],
-            ['Campus Event',      'mahasiswa/event/',       'star'],
+            ['Campus Event',      'event/index.php',       'star'],
             ['Student Community', 'mahasiswa/community/',   'users'],
             ['Marketplace',       'mahasiswa/marketplace/', 'shopping-bag'],
             ['Profile',           'profile.php',            'user'],
