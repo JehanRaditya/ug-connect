@@ -61,7 +61,7 @@ function menu_items(string $role): array
             ['Smart Planner',     'mahasiswa/planner/',     'calendar'],
             ['Campus Event',      'mahasiswa/event/',       'star'],
             ['Student Community', 'mahasiswa/community/',   'users'],
-            ['Marketplace',       'mahasiswa/marketplace/', 'shopping-bag'],
+            ['Marketplace',       'mahasiswa/marketplace/index.php', 'shopping-bag'],
             ['Profile',           'profile.php',            'user'],
         ],
     };
