@@ -2,7 +2,7 @@
 // Layout bersama (dipegang orang 1).
 // Sebelum include, set: $page_title = 'Judul Halaman';
 require_once __DIR__ . '/auth.php';
-require_once __DIR__ . '/ui.php';
+require_once __DIR__ . '/menu.php';
 $me = current_user();
 $flash = flash_get();
 
