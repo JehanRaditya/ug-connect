@@ -30,8 +30,7 @@ function inisial(string $nama): string
     return mb_strtoupper(implode('', $huruf));
 }
 
-/**
- * Mengembalikan daftar menu per peran: [label, target_path, ikon]
+/** Mengembalikan daftar menu per peran: [label, target_path, ikon]
  * Target berupa folder otomatis mengecek main.php di dalamnya; file .php langsung dicek filenya.
  */
 function menu_items(string $role): array

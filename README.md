@@ -7,8 +7,8 @@ Stack: PHP 8.1+ dan MySQL (XAMPP). Draf, silakan disesuaikan kelompok.
 2. Taruh folder ini di `C:\xampp\htdocs\ug_connect`.
 3. Buka http://localhost/phpmyadmin > tab Import > pilih `database/schema.sql` > Go.
 4. Import lagi `database/seed.sql`.
-5. Cek `config/config.php` (user `root`, password kosong untuk XAMPP bawaan).
-6. Buka http://localhost/ug_connect
+5. Jika password MySQL Anda bukan kosong: salin `config/config.local.example.php` menjadi `config/config.local.php` lalu ubah di sana (file itu tidak ikut Git).
+6. Buka http://localhost/ug_connect (atau nama folder Anda di htdocs)
 
 ## Akun contoh (password: password123)
 - admin@ugconnect.test (admin)
@@ -25,6 +25,9 @@ Stack: PHP 8.1+ dan MySQL (XAMPP). Draf, silakan disesuaikan kelompok.
 | `csrf_field()` dan `csrf_check()` | Wajib di setiap form POST |
 | `flash_set('success', 'Pesan')` | Pesan sekali tampil |
 | `get_setting('biaya_layanan_persen')` | Baca Pengaturan (nomor 7 memakai ini) |
+| `save_upload('foto', 'produk', 'image')` | Unggah berkas aman (tipe, ukuran, nama acak). Lihat komentar di `includes/upload.php` |
+| `delete_upload($path)` | Hapus berkas hasil `save_upload` |
+| `menu_items($role)` | Daftar menu per peran untuk sidebar (nomor 1) |
 
 ## Kerangka halaman baru
 ```php
@@ -37,3 +40,12 @@ require __DIR__ . '/../includes/header.php';
 ... isi halaman ...
 <?php require __DIR__ . '/../includes/footer.php'; ?>
 ```
+
+## Dokumen tim
+- `docs/ERD.md`: diagram database
+- `docs/ROUTES.md`: daftar halaman dan nama file tiap modul
+- `CONTRIBUTING.md`: branch, Pull Request, uji silang, aturan keamanan
+
+## Uji cepat
+Setelah import database dan Apache menyala: `bash tests/smoke_test.sh`
+(di Windows pakai Git Bash; jika nama folder berbeda: `BASE=http://localhost/nama_folder bash tests/smoke_test.sh`).

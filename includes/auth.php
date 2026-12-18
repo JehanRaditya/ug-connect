@@ -25,12 +25,11 @@ function login_user(array $user): void
 
 function logout_user(): void
 {
+    // Kosongkan isi session tetapi pertahankan session-nya (ID diganti).
+    // Jangan pakai session_destroy() + session_start() di request yang sama:
+    // browser tidak menerima cookie baru sehingga flash_set() sesudahnya hilang.
     $_SESSION = [];
-    if (ini_get('session.use_cookies')) {
-        $p = session_get_cookie_params();
-        setcookie(session_name(), '', time() - 3600, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
-    }
-    session_destroy();
+    session_regenerate_id(true);
 }
 
 /** Data pengguna yang sedang login, atau null. */
@@ -54,7 +53,6 @@ function require_login(): array
     $row = query_one('SELECT status, role FROM users WHERE id = ?', [$user['id']]);
     if ($row === null || $row['status'] !== 'aktif') {
         logout_user();
-        session_start();
         flash_set('error', 'Akun Anda tidak aktif. Hubungi admin.');
         redirect('login.php');
     }

@@ -62,7 +62,7 @@ function csrf_check(): void
 {
     $sent = $_POST['csrf'] ?? '';
     if (!hash_equals($_SESSION['csrf'] ?? '', $sent)) {
-        http_response_code(419);
+        http_response_code(403);
         exit('Sesi form tidak valid. Muat ulang halaman lalu coba lagi.');
     }
 }
