@@ -1,10 +1,12 @@
 <?php
-// Layout SEMENTARA. Nomor 1 (UI/UX) akan mengganti file ini dengan layout asli.
+// Layout bersama (dipegang orang 1).
 // Sebelum include, set: $page_title = 'Judul Halaman';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/menu.php';
 $me = current_user();
 $flash = flash_get();
+
+$sekarang = str_replace('user_form.php', 'users.php', $_SERVER['SCRIPT_NAME']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -12,46 +14,54 @@ $flash = flash_get();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($page_title ?? 'UG Connect') ?> - <?= e(get_setting('nama_situs', 'UG Connect')) ?></title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; color: #222; }
-    nav { background: #1f3a68; color: #fff; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-    nav a { color: #fff; text-decoration: none; }
-    nav .spacer { flex: 1; }
-    main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    label { display: block; margin-top: 12px; font-weight: bold; }
-    input, select { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-    button, .btn { background: #1f3a68; color: #fff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 12px; width: auto; }
-    .btn-danger { background: #b3261e; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
-    .success { background: #d9f2de; padding: 10px; border-radius: 4px; margin-bottom: 12px; }
-    .error { background: #fbdcda; padding: 10px; border-radius: 4px; margin-bottom: 12px; }
-    .stats { display: flex; gap: 16px; flex-wrap: wrap; }
-    .stats .card { flex: 1; min-width: 150px; text-align: center; }
-    .stats strong { font-size: 28px; display: block; }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="<?= e(url('assets/style.css')) ?>">
 </head>
 <body>
-<nav>
-  <strong>UG Connect</strong>
-  <?php if ($me): ?>
-    <?php foreach (menu_items($me['role']) as [$label, $path]): ?>
-      <a href="<?= e(url($path)) ?>"><?= e($label) ?></a>
-    <?php endforeach; ?>
-    <span class="spacer"></span>
-    <span><?= e($me['nama']) ?> (<?= e($me['role']) ?>)</span>
-    <form method="post" action="<?= e(url('logout.php')) ?>" style="margin:0">
+<?php if ($me): ?>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><?= e(get_setting('nama_situs', 'UG Connect')) ?></div>
+    <?php if ($me['role'] !== 'mahasiswa'): ?>
+      <span class="badge">Portal <?= e(ucfirst($me['role'])) ?></span>
+    <?php endif; ?>
+    <nav class="menu">
+      <?php foreach (menu_items($me['role']) as [$label, $target, $ikon]):
+          $is_file_target = str_ends_with($target, '.php');
+          $folder_path    = rtrim($target, '/') . '/';
+          $entry_file     = $is_file_target ? $target : $folder_path . 'main.php';
+
+          $ada      = is_file(__DIR__ . '/../' . $entry_file);
+          $href_url = url($entry_file);
+
+          $aktif = false;
+          if ($ada) {
+              if ($is_file_target) {
+                  $aktif = ($sekarang === $href_url);
+              } else {
+                  $aktif = str_starts_with($_SERVER['SCRIPT_NAME'], url($folder_path));
+              }
+          }
+
+          $kelas = !$ada ? 'belum' : ($aktif ? 'aktif' : '');
+      ?>
+        <a class="<?= e($kelas) ?>" <?= $ada ? 'href="' . e($href_url) . '"' : 'title="Belum tersedia"' ?>><?= icon($ikon) ?><span><?= e($label) ?></span></a>
+      <?php endforeach; ?>
+    </nav>
+    <form method="post" action="<?= e(url('logout.php')) ?>">
       <?= csrf_field() ?>
-      <button type="submit" style="margin:0">Keluar</button>
+      <button type="submit" class="btn">Keluar</button>
     </form>
-  <?php else: ?>
-    <span class="spacer"></span>
-    <a href="<?= e(url('login.php')) ?>">Masuk</a>
-    <a href="<?= e(url('register.php')) ?>">Daftar</a>
-  <?php endif; ?>
-</nav>
-<main>
+  </aside>
+  <div class="isi">
+    <div class="topbar">
+      <span><?= e($me['nama']) ?></span>
+      <span class="avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($me['nama'], 0, 1))) ?></span>
+    </div>
+    <main class="konten">
+<?php else: ?>
+<main class="tamu">
+<?php endif; ?>
 <?php if ($flash): ?>
   <div class="<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
 <?php endif; ?>
