@@ -8,7 +8,7 @@ USE ug_connect;
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS item_pesanan, pesanan, produk, laporan, balasan, post,
   anggota_grup, grup, pendaftaran_event, event, pengumpulan, tugas, materi,
-  planner_tugas, pengumuman, kalender_akademik, nilai, krs, jadwal, kelas,
+  planner_preferensi, planner_tugas, pengumuman, kalender_akademik, nilai, krs, jadwal, kelas,
   mata_kuliah, pengaturan, users;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -33,21 +33,28 @@ CREATE TABLE pengaturan (
 ) ENGINE=InnoDB;
 
 -- ---------- AKADEMIK (nomor 3) ----------
+-- Catatan integrasi: kolom pengumuman.penulis_id/kelas_id dipertahankan karena dipakai
+-- Pengumuman Kelas (nomor 6). IPS tidak disimpan, dihitung lewat query dari nilai_huruf dan sks.
 CREATE TABLE mata_kuliah (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  kode VARCHAR(20) NOT NULL UNIQUE,
-  nama VARCHAR(100) NOT NULL,
-  sks TINYINT NOT NULL DEFAULT 3,
-  semester TINYINT NULL
+  kode VARCHAR(20) NOT NULL UNIQUE,            -- contoh: IF3101
+  nama VARCHAR(150) NOT NULL,
+  sks TINYINT UNSIGNED NOT NULL DEFAULT 3,
+  semester TINYINT UNSIGNED NULL,              -- 1-8
+  deskripsi TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
 CREATE TABLE kelas (
   id INT AUTO_INCREMENT PRIMARY KEY,
+  kode_kelas VARCHAR(20) NOT NULL UNIQUE,      -- contoh: 3IA01
   mata_kuliah_id INT NOT NULL,
-  dosen_id INT NOT NULL,
-  nama_kelas VARCHAR(20) NOT NULL,
-  tahun_ajaran VARCHAR(9) NOT NULL,
+  dosen_id INT NOT NULL,                       -- users dengan role dosen
+  tahun_ajaran VARCHAR(9) NOT NULL,            -- 2025/2026
   semester ENUM('ganjil','genap') NOT NULL,
+  kapasitas SMALLINT UNSIGNED DEFAULT 40,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (mata_kuliah_id) REFERENCES mata_kuliah(id),
   FOREIGN KEY (dosen_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
@@ -58,44 +65,61 @@ CREATE TABLE jadwal (
   hari ENUM('Senin','Selasa','Rabu','Kamis','Jumat','Sabtu') NOT NULL,
   jam_mulai TIME NOT NULL,
   jam_selesai TIME NOT NULL,
-  ruang VARCHAR(30) NULL,
-  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE
+  ruang VARCHAR(50) NULL,                      -- contoh: R.4.1.1
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE,
+  INDEX idx_jadwal_hari (hari, jam_mulai)
 ) ENGINE=InnoDB;
 
 CREATE TABLE krs (
   id INT AUTO_INCREMENT PRIMARY KEY,
   mahasiswa_id INT NOT NULL,
   kelas_id INT NOT NULL,
-  UNIQUE KEY uk_krs (mahasiswa_id, kelas_id),
+  tahun_ajaran VARCHAR(9) NOT NULL,
+  semester ENUM('ganjil','genap') NOT NULL,
+  status ENUM('aktif','batal','selesai') NOT NULL DEFAULT 'aktif',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_krs (mahasiswa_id, kelas_id, tahun_ajaran, semester),
   FOREIGN KEY (mahasiswa_id) REFERENCES users(id),
   FOREIGN KEY (kelas_id) REFERENCES kelas(id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE nilai (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  krs_id INT NOT NULL UNIQUE,
-  nilai_angka DECIMAL(5,2) NULL,
-  nilai_huruf VARCHAR(2) NULL,
-  FOREIGN KEY (krs_id) REFERENCES krs(id) ON DELETE CASCADE
+  krs_id INT NOT NULL UNIQUE,                  -- satu nilai per KRS
+  nilai_angka DECIMAL(5,2) NULL,               -- 0.00 - 100.00
+  nilai_huruf ENUM('A','A-','B+','B','B-','C+','C','D','E') NULL,
+  keterangan VARCHAR(100) NULL,
+  updated_by INT NULL,                         -- dosen/admin yang menginput
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (krs_id) REFERENCES krs(id) ON DELETE CASCADE,
+  FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
 CREATE TABLE kalender_akademik (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  judul VARCHAR(150) NOT NULL,
+  judul VARCHAR(150) NOT NULL,                 -- Ujian Tengah Semester
+  deskripsi TEXT NULL,
   tanggal_mulai DATE NOT NULL,
   tanggal_selesai DATE NULL,
-  keterangan TEXT NULL
+  tipe ENUM('uts','uas','libur','kegiatan','lainnya') NOT NULL DEFAULT 'lainnya',
+  tahun_ajaran VARCHAR(9) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
 CREATE TABLE pengumuman (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  penulis_id INT NOT NULL,
-  kelas_id INT NULL,               -- NULL = pengumuman umum
-  judul VARCHAR(150) NOT NULL,
+  penulis_id INT NOT NULL,                     -- admin atau dosen
+  kelas_id INT NULL,                           -- NULL = pengumuman umum
+  judul VARCHAR(200) NOT NULL,
   isi TEXT NOT NULL,
+  status ENUM('draft','published') NOT NULL DEFAULT 'published',
+  published_at DATETIME NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (penulis_id) REFERENCES users(id),
-  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE
+  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE,
+  INDEX idx_pengumuman_status (status, published_at)
 ) ENGINE=InnoDB;
 
 CREATE TABLE planner_tugas (
@@ -104,6 +128,15 @@ CREATE TABLE planner_tugas (
   judul VARCHAR(150) NOT NULL,
   deadline DATETIME NOT NULL,
   selesai TINYINT(1) NOT NULL DEFAULT 0,
+  FOREIGN KEY (mahasiswa_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE planner_preferensi (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  mahasiswa_id INT NOT NULL UNIQUE,
+  ingatkan_sebelum INT NOT NULL DEFAULT 1,     -- hari sebelum deadline
+  mode_prioritas ENUM('deadline','bobot','manual') NOT NULL DEFAULT 'deadline',
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (mahasiswa_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
@@ -121,11 +154,16 @@ CREATE TABLE materi (
 CREATE TABLE tugas (
   id INT AUTO_INCREMENT PRIMARY KEY,
   kelas_id INT NOT NULL,
-  judul VARCHAR(150) NOT NULL,
+  judul VARCHAR(200) NOT NULL,
   deskripsi TEXT NULL,
   deadline DATETIME NOT NULL,
   file_path VARCHAR(255) NULL,
-  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE
+  bobot DECIMAL(5,2) NOT NULL DEFAULT 0,       -- untuk perhitungan nilai / prioritas Smart Planner
+  status ENUM('aktif','selesai','ditutup') NOT NULL DEFAULT 'aktif',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (kelas_id) REFERENCES kelas(id) ON DELETE CASCADE,
+  INDEX idx_tugas_deadline (deadline)
 ) ENGINE=InnoDB;
 
 CREATE TABLE pengumpulan (
@@ -135,6 +173,7 @@ CREATE TABLE pengumpulan (
   file_path VARCHAR(255) NULL,
   catatan TEXT NULL,
   nilai DECIMAL(5,2) NULL,
+  status ENUM('dikumpulkan','terlambat','dinilai') NOT NULL DEFAULT 'dikumpulkan',
   dikumpulkan_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_kumpul (tugas_id, mahasiswa_id),
   FOREIGN KEY (tugas_id) REFERENCES tugas(id) ON DELETE CASCADE,
@@ -216,11 +255,11 @@ CREATE TABLE laporan (
   id INT AUTO_INCREMENT PRIMARY KEY,
   pelapor_id INT NOT NULL,
   jenis ENUM('post','balasan','produk','grup') NOT NULL,
-  target_id INT NOT NULL,
+  target_id INT NOT NULL,              -- id di tabel sesuai jenis (tanpa FK)
   alasan VARCHAR(255) NOT NULL,
   status ENUM('baru','ditinjau','diabaikan','dihapus','diperingatkan') NOT NULL DEFAULT 'baru',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  ditangani_pada DATETIME NULL,
+  ditangani_pada DATETIME NULL,        -- diisi saat admin menangani laporan
   FOREIGN KEY (pelapor_id) REFERENCES users(id)
 ) ENGINE=InnoDB;
 
