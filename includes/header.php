@@ -2,42 +2,10 @@
 // Layout bersama (dipegang orang 1).
 // Sebelum include, set: $page_title = 'Judul Halaman';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/menu.php';
 $me = current_user();
 $flash = flash_get();
 
-// Menu per peran: 'file' => 'Label'. Menu aktif otomatis begitu file-nya dibuat.
-// Nama file masih usulan; sepakati dulu dengan kelompok.
-$menus = [
-    'mahasiswa' => [
-        'mahasiswa/dashboard.php' => 'Dashboard',
-        'mahasiswa/akademik.php'  => 'Akademik',
-        'mahasiswa/learning.php'  => 'Learning Center',
-        'mahasiswa/planner.php'   => 'Smart Planner',
-        'mahasiswa/event.php'     => 'Campus Event',
-        'mahasiswa/community.php' => 'Student Community',
-        'mahasiswa/marketplace.php' => 'Marketplace',
-        'profile.php'             => 'Profile',
-    ],
-    'dosen' => [
-        'dosen/dashboard.php'  => 'Dashboard',
-        'dosen/kelas.php'      => 'Kelas Saya',
-        'dosen/materi.php'     => 'Materi dan Tugas',
-        'dosen/penilaian.php'  => 'Penilaian',
-        'dosen/presensi.php'   => 'Presensi',
-        'dosen/pengumuman.php' => 'Pengumuman',
-        'profile.php'          => 'Profile',
-    ],
-    'admin' => [
-        'admin/dashboard.php'  => 'Dashboard',
-        'admin/users.php'      => 'Kelola Pengguna',
-        'admin/akademik.php'   => 'Kelola Akademik',
-        'admin/pengumuman.php' => 'Kelola Pengumuman',
-        'admin/event.php'      => 'Kelola Event',
-        'admin/moderasi.php'   => 'Moderasi',
-        'admin/laporan.php'    => 'Laporan Transaksi',
-        'admin/settings.php'   => 'Pengaturan',
-    ],
-];
 $sekarang = str_replace('user_form.php', 'users.php', $_SERVER['SCRIPT_NAME']);
 ?>
 <!DOCTYPE html>
@@ -58,11 +26,26 @@ $sekarang = str_replace('user_form.php', 'users.php', $_SERVER['SCRIPT_NAME']);
       <span class="badge">Portal <?= e(ucfirst($me['role'])) ?></span>
     <?php endif; ?>
     <nav class="menu">
-      <?php foreach ($menus[$me['role']] ?? [] as $file => $label):
-          $ada = is_file(__DIR__ . '/../' . $file);
-          $kelas = !$ada ? 'belum' : ($sekarang === url($file) ? 'aktif' : '');
+      <?php foreach (menu_items($me['role']) as [$label, $target, $ikon]):
+          $is_file_target = str_ends_with($target, '.php');
+          $folder_path    = rtrim($target, '/') . '/';
+          $entry_file     = $is_file_target ? $target : $folder_path . 'main.php';
+
+          $ada      = is_file(__DIR__ . '/../' . $entry_file);
+          $href_url = url($entry_file);
+
+          $aktif = false;
+          if ($ada) {
+              if ($is_file_target) {
+                  $aktif = ($sekarang === $href_url);
+              } else {
+                  $aktif = str_starts_with($_SERVER['SCRIPT_NAME'], url($folder_path));
+              }
+          }
+
+          $kelas = !$ada ? 'belum' : ($aktif ? 'aktif' : '');
       ?>
-        <a class="<?= $kelas ?>" <?= $ada ? 'href="' . e(url($file)) . '"' : 'title="Belum tersedia"' ?>><?= e($label) ?></a>
+        <a class="<?= e($kelas) ?>" <?= $ada ? 'href="' . e($href_url) . '"' : 'title="Belum tersedia"' ?>><?= icon($ikon) ?><span><?= e($label) ?></span></a>
       <?php endforeach; ?>
     </nav>
     <form method="post" action="<?= e(url('logout.php')) ?>">

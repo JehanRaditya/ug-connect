@@ -17,10 +17,11 @@ a{color:var(--ungu);font-weight:600}
 .brand{font-weight:800;font-size:18px;padding:0 10px 8px}
 .sidebar .badge{align-self:flex-start;margin:0 10px 10px}
 .menu{display:flex;flex-direction:column;gap:4px}
-.menu a{color:var(--putih);text-decoration:none;padding:10px 12px;border-radius:var(--radius);white-space:nowrap}
+.menu a{display:flex;align-items:center;gap:10px;color:var(--putih);text-decoration:none;padding:10px 12px;border-radius:var(--radius);white-space:nowrap}
 .menu a:hover{background:rgba(255,255,255,.12)}
 .menu a.aktif{background:var(--ungu-muda);color:var(--ungu)}
 .menu a.belum{opacity:.55;cursor:default}
+.icon{width:18px;height:18px;flex-shrink:0}
 .sidebar form{margin-top:auto}
 .sidebar .btn{width:100%;background:transparent;border:1px solid var(--ungu-sedang)}
 .isi{flex:1;min-width:0}
