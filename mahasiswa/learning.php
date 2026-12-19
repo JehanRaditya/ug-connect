@@ -553,13 +553,12 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- HEADER -->
     <header class="learning-heading">
         <h1>Learning Center</h1>
-        <p>Materi, tugas, kuis, dan progres belajar</p>
+        <p>Materi, tugas, dan progres belajar</p>
 
         <nav class="learning-anchor">
             <span>Lompat ke:</span>
             <a href="#materi">Materi</a>
             <a href="#tugas">Tugas</a>
-            <a href="#kuis">Kuis</a>
             <a href="#progres">Progres belajar</a>
         </nav>
     </header>
@@ -779,25 +778,6 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
     </section>
 
-    <!-- KUIS -->
-    <section id="kuis" class="learning-section">
-        <h2>Kuis</h2>
-
-        <div class="learning-quiz-card">
-            <div>
-                <h3>Kuis belum tersedia</h3>
-                <p>
-                    Fitur kuis menunggu tabel kuis dan jawaban kuis
-                    ditambahkan ke database.
-                </p>
-            </div>
-
-            <span class="learning-status learning-status-pending">
-                Dalam pengembangan
-            </span>
-        </div>
-    </section>
-
     <!-- PROGRES BELAJAR -->
     <section id="progres" class="learning-section">
         <h2>Progres belajar</h2>
@@ -862,12 +842,6 @@ require_once __DIR__ . '/../includes/header.php';
                 <p>Belum ada data mata kuliah.</p>
             <?php endif; ?>
         </div>
-
-        <p class="learning-progress-note">
-            Progres dihitung dari tugas yang sudah dikumpulkan.
-            Progres membaca materi dan kuis belum dihitung karena
-            tabel pendukungnya belum tersedia.
-        </p>
     </section>
 
 </div>

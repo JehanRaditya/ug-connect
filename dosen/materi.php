@@ -215,7 +215,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section>
     <div class="banner">
         <h1>Materi dan Tugas</h1>
-        <p>Kelola materi, tugas, dan kuis untuk kelas yang Anda ampu.</p>
+        <p>Kelola materi dan tugas untuk kelas yang Anda ampu.</p>
         <a href="#form-materi" class="btn">Unggah Materi</a>
     </div>
 
@@ -319,9 +319,6 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endif; ?>
                 <?php endforeach; ?>
             <?php endif; ?>
-
-            <h2 style="margin-top:28px">Kuis</h2>
-            <p>Fitur kuis belum tersedia pada database saat ini.</p>
         </div>
 
         <!-- FORM MATERI DAN TUGAS -->
