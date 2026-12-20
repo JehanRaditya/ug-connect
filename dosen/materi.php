@@ -150,9 +150,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Ambil kelas dosen
 $kelas_list = query_all(
-    'SELECT id, nama_kelas FROM kelas
+    'SELECT id, kode_kelas FROM kelas
      WHERE dosen_id = ?
-     ORDER BY nama_kelas',
+     ORDER BY kode_kelas',
     [$dosen['id']]
 );
 
@@ -170,7 +170,7 @@ if ($filter_kelas > 0) {
 
 // Ambil materi
 $sql_materi = '
-    SELECT m.*, k.nama_kelas, mk.nama AS nama_mata_kuliah
+    SELECT m.*, k.kode_kelas, mk.nama AS nama_mata_kuliah
     FROM materi m
     JOIN kelas k ON k.id = m.kelas_id
     JOIN mata_kuliah mk ON mk.id = k.mata_kuliah_id
@@ -188,7 +188,7 @@ $materi_list = query_all($sql_materi, $params_materi);
 
 // Ambil tugas
 $sql_tugas = '
-    SELECT t.*, k.nama_kelas,
+    SELECT t.*, k.kode_kelas,
            COUNT(p.id) AS jumlah_pengumpulan
     FROM tugas t
     JOIN kelas k ON k.id = t.kelas_id
@@ -203,7 +203,7 @@ if ($filter_kelas > 0) {
 }
 
 $sql_tugas .= '
-    GROUP BY t.id, k.nama_kelas
+    GROUP BY t.id, k.kode_kelas
     ORDER BY t.deadline ASC';
 
 $tugas_list = query_all($sql_tugas, $params_tugas);
@@ -240,7 +240,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php foreach ($kelas_list as $kelas): ?>
                         <option value="<?= (int) $kelas['id'] ?>"
                             <?= $filter_kelas === (int) $kelas['id'] ? 'selected' : '' ?>>
-                            <?= e($kelas['nama_kelas']) ?>
+                            <?= e($kelas['kode_kelas']) ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -257,7 +257,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <strong><?= e($materi['judul']) ?></strong>
                             <p>
                                 <?= e($materi['nama_mata_kuliah']) ?>
-                                · <?= e($materi['nama_kelas']) ?>
+                                · <?= e($materi['kode_kelas']) ?>
                             </p>
                             <?php if ($materi['file_path']): ?>
                                 <a href="<?= e(url('uploads/' . $materi['file_path'])) ?>"
@@ -289,7 +289,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="item">
                         <div>
                             <strong><?= e($tugas['judul']) ?></strong>
-                            <p><?= e($tugas['nama_kelas']) ?></p>
+                            <p><?= e($tugas['kode_kelas']) ?></p>
                             <small>
                                 Deadline:
                                 <?= e(date('d/m/Y H:i', strtotime($tugas['deadline']))) ?>
@@ -338,7 +338,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <option value="">Pilih kelas</option>
                             <?php foreach ($kelas_list as $kelas): ?>
                                 <option value="<?= (int) $kelas['id'] ?>">
-                                    <?= e($kelas['nama_kelas']) ?>
+                                    <?= e($kelas['kode_kelas']) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>
@@ -378,7 +378,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <option value="">Pilih kelas</option>
                             <?php foreach ($kelas_list as $kelas): ?>
                                 <option value="<?= (int) $kelas['id'] ?>">
-                                    <?= e($kelas['nama_kelas']) ?>
+                                    <?= e($kelas['kode_kelas']) ?>
                                 </option>
                             <?php endforeach; ?>
                         </select>

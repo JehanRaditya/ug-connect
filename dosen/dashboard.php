@@ -91,7 +91,7 @@ $daftar_perlu_dinilai = query_all(
         tugas.id,
         tugas.judul,
         mata_kuliah.nama AS nama_matkul,
-        kelas.nama_kelas,
+        kelas.kode_kelas,
         COUNT(pengumpulan.id) AS jumlah_pengumpulan
      FROM tugas
      JOIN kelas ON kelas.id = tugas.kelas_id
@@ -103,7 +103,7 @@ $daftar_perlu_dinilai = query_all(
         tugas.id,
         tugas.judul,
         mata_kuliah.nama,
-        kelas.nama_kelas
+        kelas.kode_kelas
      ORDER BY jumlah_pengumpulan DESC
      LIMIT 5",
     [$dosen_id]
@@ -121,7 +121,7 @@ $aktivitas_terbaru = query_all(
         users.nama AS nama_mahasiswa,
         tugas.judul AS judul_tugas,
         mata_kuliah.nama AS nama_matkul,
-        kelas.nama_kelas
+        kelas.kode_kelas
      FROM pengumpulan
      JOIN users ON users.id = pengumpulan.mahasiswa_id
      JOIN tugas ON tugas.id = pengumpulan.tugas_id
@@ -141,7 +141,7 @@ $aktivitas_terbaru = query_all(
 $daftar_kelas = query_all(
     "SELECT
         kelas.id,
-        kelas.nama_kelas,
+        kelas.kode_kelas,
         kelas.tahun_ajaran,
         kelas.semester,
         mata_kuliah.nama AS nama_matkul,
@@ -153,7 +153,7 @@ $daftar_kelas = query_all(
      WHERE kelas.dosen_id = ?
      GROUP BY
         kelas.id,
-        kelas.nama_kelas,
+        kelas.kode_kelas,
         kelas.tahun_ajaran,
         kelas.semester,
         mata_kuliah.nama,
@@ -469,7 +469,7 @@ require __DIR__ . '/../includes/header.php';
                             <strong><?= e($item['judul']) ?></strong>
                             <small>
                                 <?= e($item['nama_matkul']) ?>
-                                · <?= e($item['nama_kelas']) ?>
+                                · <?= e($item['kode_kelas']) ?>
                             </small>
                         </div>
 
@@ -505,7 +505,7 @@ require __DIR__ . '/../includes/header.php';
 
                             <small>
                                 <?= e($kelas['kode_matkul']) ?>
-                                · <?= e($kelas['nama_kelas']) ?>
+                                · <?= e($kelas['kode_kelas']) ?>
                                 <br>
                                 Tahun ajaran:
                                 <?= e($kelas['tahun_ajaran'] ?? '-') ?>
@@ -547,7 +547,7 @@ require __DIR__ . '/../includes/header.php';
                                     <?= e($aktivitas['judul_tugas']) ?>
                                     <br>
                                     <?= e($aktivitas['nama_matkul']) ?>
-                                    · <?= e($aktivitas['nama_kelas']) ?>
+                                    · <?= e($aktivitas['kode_kelas']) ?>
                                     <br>
                                     <?= e(format_tanggal_dashboard($aktivitas['dikumpulkan_pada'])) ?>
                                 </small>

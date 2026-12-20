@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['kumpulkan_tugas'])) {
 $kelas_list = query_all(
     'SELECT
         k.id,
-        k.nama_kelas,
+        k.kode_kelas,
         k.tahun_ajaran,
         k.semester,
         mk.kode AS kode_mata_kuliah,
@@ -100,7 +100,7 @@ $kelas_list = query_all(
         AND p.mahasiswa_id = kr.mahasiswa_id
      WHERE kr.mahasiswa_id = ?
      GROUP BY
-        k.id, k.nama_kelas, k.tahun_ajaran, k.semester,
+        k.id, k.kode_kelas, k.tahun_ajaran, k.semester,
         mk.kode, mk.nama, mk.sks, d.nama
      ORDER BY mk.nama ASC',
     [$mahasiswa['id']]
@@ -589,7 +589,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                         <h3><?= e($kelas['nama_mata_kuliah']) ?></h3>
 
-                        <p>Kelas <?= e($kelas['nama_kelas']) ?></p>
+                        <p>Kelas <?= e($kelas['kode_kelas']) ?></p>
 
                         <p>
                             Pengajar:

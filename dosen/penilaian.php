@@ -8,11 +8,11 @@ $errors = [];
 
 // Ambil kelas milik dosen
 $kelas_list = query_all(
-    'SELECT k.id, k.nama_kelas, mk.nama AS nama_mata_kuliah
+    'SELECT k.id, k.kode_kelas, mk.nama AS nama_mata_kuliah
      FROM kelas k
      JOIN mata_kuliah mk ON mk.id = k.mata_kuliah_id
      WHERE k.dosen_id = ?
-     ORDER BY mk.nama, k.nama_kelas',
+     ORDER BY mk.nama, k.kode_kelas',
     [$dosen['id']]
 );
 
@@ -314,7 +314,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php foreach ($kelas_list as $kelas): ?>
                             <option value="<?= (int) $kelas['id'] ?>"
                                 <?= $kelas_id === (int) $kelas['id'] ? 'selected' : '' ?>>
-                                <?= e($kelas['nama_mata_kuliah'] . ' - ' . $kelas['nama_kelas']) ?>
+                                <?= e($kelas['nama_mata_kuliah'] . ' - ' . $kelas['kode_kelas']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>

@@ -31,7 +31,7 @@ $semester_list = query_all(
 $sql_kelas = '
     SELECT
         k.id,
-        k.nama_kelas,
+        k.kode_kelas,
         k.tahun_ajaran,
         k.semester,
         mk.kode AS kode_mata_kuliah,
@@ -62,12 +62,12 @@ if ($semester_filter !== '') {
 $sql_kelas .= '
     GROUP BY
         k.id,
-        k.nama_kelas,
+        k.kode_kelas,
         k.tahun_ajaran,
         k.semester,
         mk.kode,
         mk.nama
-    ORDER BY mk.nama ASC, k.nama_kelas ASC';
+    ORDER BY mk.nama ASC, k.kode_kelas ASC';
 
 $kelas_list = query_all($sql_kelas, $params_kelas);
 
@@ -272,7 +272,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </h3>
 
                     <p>
-                        Kelas <?= e($kelas['nama_kelas']) ?>
+                        Kelas <?= e($kelas['kode_kelas']) ?>
                     </p>
 
                     <p>
@@ -312,7 +312,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <h2>
                     Daftar Mahasiswa -
-                    <?= e($kelas_terpilih['nama_kelas']) ?>
+                    <?= e($kelas_terpilih['kode_kelas']) ?>
                 </h2>
 
                 <p>
