@@ -124,56 +124,166 @@ $sudah_daftar = query_one(
     [$event_id, $user['id']]
 );
 
+$tanggal_event = strtotime($event['tanggal']);
+
 $page_title = 'Detail Event';
+$page_css = 'assets/event.css';
 require __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="card">
-    <a href="<?= e(url('event/index.php')) ?>">
+<div class="event-page">
+
+    <a href="<?= e(url('event/index.php')) ?>" class="event-back-link">
         ← Kembali ke Campus Event
     </a>
 
-    <h2><?= e($event['judul']) ?></h2>
+    <section class="event-detail-layout">
 
-    <p><strong>Kategori:</strong> <?= e($event['kategori']) ?></p>
-    <p><strong>Penyelenggara:</strong> <?= e($event['organisasi']) ?></p>
-    <p><strong>Tanggal:</strong> <?= e($event['tanggal']) ?></p>
-    <p><strong>Lokasi:</strong> <?= e($event['lokasi']) ?></p>
+        <!-- Informasi Event -->
+        <div class="event-detail-main">
 
-    <p><strong>Deskripsi:</strong></p>
-    <p><?= nl2br(e($event['deskripsi'])) ?></p>
+            <div class="event-detail-hero">
+                <span class="event-category">
+                    <?= e($event['kategori']) ?>
+                </span>
 
-    <p><strong>Persyaratan:</strong></p>
-    <p><?= nl2br(e($event['persyaratan'])) ?></p>
+                <h2><?= e($event['judul']) ?></h2>
 
-    <p><strong>Kontak PIC:</strong>
-        <?= e($event['nama_pic']) ?>
-        (<?= e($event['kontak_pic']) ?>)
-    </p>
+                <p class="event-organizer">
+                    Diselenggarakan oleh <?= e($event['organisasi']) ?>
+                </p>
+            </div>
 
-    <p><strong>Harga:</strong>
-        <?= (int) $event['harga'] === 0
-            ? 'Gratis'
-            : 'Rp ' . number_format((int) $event['harga'], 0, ',', '.') ?>
-    </p>
+            <div class="event-panel">
+                <h3>Informasi Event</h3>
 
-    <p><strong>Sisa kuota:</strong> <?= $sisa_kuota ?></p>
+                <div class="event-info-list">
 
-    <?php if ($sudah_daftar): ?>
-        <p>Anda sudah terdaftar pada event ini.</p>
+                    <div class="event-info-item">
+                        <span class="event-info-icon">▦</span>
+                        <div>
+                            <small>Tanggal</small>
+                            <strong>
+                                <?= $tanggal_event
+                                    ? e(date('d M Y', $tanggal_event))
+                                    : e($event['tanggal']) ?>
+                            </strong>
+                        </div>
+                    </div>
 
-    <?php elseif ($sisa_kuota <= 0): ?>
-        <p>Maaf, kuota event sudah penuh.</p>
+                    <div class="event-info-item">
+                        <span class="event-info-icon">⌖</span>
+                        <div>
+                            <small>Lokasi</small>
+                            <strong><?= e($event['lokasi']) ?></strong>
+                        </div>
+                    </div>
 
-    <?php elseif ((int) $event['harga'] > 0): ?>
-        <p>Event ini berbayar. Pendaftaran menunggu integrasi Marketplace.</p>
+                    <div class="event-info-item">
+                        <span class="event-info-icon">♧</span>
+                        <div>
+                            <small>Sisa Kuota</small>
+                            <strong><?= $sisa_kuota ?> peserta</strong>
+                        </div>
+                    </div>
 
-    <?php else: ?>
-        <form method="post">
-            <?= csrf_field() ?>
-            <button type="submit">Daftar Event</button>
-        </form>
-    <?php endif; ?>
+                    <div class="event-info-item">
+                        <span class="event-info-icon">Rp</span>
+                        <div>
+                            <small>Biaya Pendaftaran</small>
+                            <strong>
+                                <?= (int) $event['harga'] === 0
+                                    ? 'Gratis'
+                                    : 'Rp ' . number_format((int) $event['harga'], 0, ',', '.') ?>
+                            </strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="event-panel">
+                <h3>Deskripsi Event</h3>
+                <p class="event-description">
+                    <?= nl2br(e($event['deskripsi'])) ?>
+                </p>
+            </div>
+
+            <div class="event-panel">
+                <h3>Persyaratan</h3>
+                <p class="event-description">
+                    <?= nl2br(e($event['persyaratan'])) ?>
+                </p>
+            </div>
+
+            <div class="event-panel">
+                <h3>Informasi Kontak</h3>
+                <p class="event-description">
+                    <strong><?= e($event['nama_pic']) ?></strong><br>
+                    <?= e($event['kontak_pic']) ?>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Form Pendaftaran -->
+        <aside class="event-form-panel">
+
+            <div class="event-form-heading">
+                <span class="event-form-label">REGISTRASI</span>
+                <h3>Pendaftaran Event</h3>
+                <p>Pastikan kamu sudah membaca informasi event sebelum mendaftar.</p>
+            </div>
+
+            <?php if ($sudah_daftar): ?>
+
+                <div class="event-registration-status success">
+                    <span>✓</span>
+                    <h3>Kamu Sudah Terdaftar!</h3>
+                    <p>Pendaftaranmu untuk event ini sudah berhasil tercatat.</p>
+                </div>
+
+            <?php elseif ($sisa_kuota <= 0): ?>
+
+                <div class="event-registration-status warning">
+                    <span>!</span>
+                    <h3>Kuota Sudah Penuh</h3>
+                    <p>Maaf, seluruh kuota peserta untuk event ini sudah terpenuhi.</p>
+                </div>
+
+            <?php elseif ((int) $event['harga'] > 0): ?>
+
+                <div class="event-registration-status warning">
+                    <span>!</span>
+                    <h3>Event Berbayar</h3>
+                    <p>Pendaftaran event berbayar belum tersedia dan masih menunggu integrasi Marketplace.</p>
+                </div>
+
+            <?php else: ?>
+
+                <div class="event-registration-note">
+                    <strong>Event Gratis</strong>
+                    <p>Kamu dapat langsung mendaftar dengan menekan tombol di bawah.</p>
+                </div>
+
+                <form method="post" class="event-registration-form">
+                    <?= csrf_field() ?>
+
+                    <button type="submit" class="btn event-register-button">
+                        Daftar Sekarang →
+                    </button>
+                </form>
+
+            <?php endif; ?>
+
+            <div class="event-form-footer">
+                Pastikan kamu dapat hadir sesuai jadwal kegiatan yang telah ditentukan.
+            </div>
+
+        </aside>
+
+    </section>
+
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
