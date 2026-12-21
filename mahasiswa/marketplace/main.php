@@ -23,6 +23,7 @@ $produkList = query_all($sql, $params);
 $cartCount = array_sum($_SESSION['cart'] ?? []);
 
 $pageTitle = 'Marketplace - UG Connect';
+$page_css = 'assets/marketplace.css';
 require_once __DIR__ . '/../../includes/header.php';
 ?>
 
