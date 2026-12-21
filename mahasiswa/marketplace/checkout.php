@@ -110,7 +110,8 @@ require_once __DIR__ . '/../../includes/header.php';
 <?php endif; ?>
 
 <form method="post" action="checkout.php?<?= $mode === 'cart' ? 'mode=cart' : 'produk_id=' . (int)$items[0]['produk']['id'] . '&qty=' . (int)$items[0]['jumlah'] ?>" class="mp-checkout">
-  <div>
+    <?= csrf_field() ?>
+    <div>
     <div class="card">
       <h3>Metode pengambilan</h3>
       <label class="mp-option">
