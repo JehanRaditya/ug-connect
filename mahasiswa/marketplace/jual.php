@@ -6,6 +6,7 @@ $user = require_login();
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $nama      = trim($_POST['nama'] ?? '');
     $kategori  = trim($_POST['kategori'] ?? 'Alat Tulis');
     $harga     = (int) ($_POST['harga'] ?? 0);
