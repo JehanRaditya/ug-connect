@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Checkout - UG Connect';
+$page_title = 'Checkout';
 $page_css = 'assets/marketplace.css';
 require_once __DIR__ . '/../../includes/header.php';
 ?>
