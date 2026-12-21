@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Jual Barang - UG Connect';
+$page_title = 'Jual Barang';
 $page_css = 'assets/marketplace.css';
 require_once __DIR__ . '/../../includes/header.php';
 ?>
