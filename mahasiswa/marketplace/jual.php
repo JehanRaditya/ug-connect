@@ -42,6 +42,7 @@ require_once __DIR__ . '/../../includes/header.php';
   <?php endif; ?>
 
   <form method="post" action="jual.php">
+      <?= csrf_field() ?>
     <label>Nama barang
       <input type="text" name="nama" required placeholder="Contoh: Pensil 2B">
     </label>
