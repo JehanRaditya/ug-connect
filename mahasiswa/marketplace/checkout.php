@@ -38,6 +38,7 @@ $total = $subtotal + $biayaLayanan;
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $titikTemu    = trim($_POST['titik_temu'] ?? '');
     $metodeBayar  = $_POST['metode_bayar'] ?? 'Transfer bank';
     $allowedBayar = ['Transfer bank', 'E-wallet'];
