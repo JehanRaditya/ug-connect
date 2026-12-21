@@ -22,7 +22,7 @@ $sql .= " ORDER BY p.created_at DESC";
 $produkList = query_all($sql, $params);
 $cartCount = array_sum($_SESSION['cart'] ?? []);
 
-$pageTitle = 'Marketplace - UG Connect';
+$page_title = 'Marketplace';
 $page_css = 'assets/marketplace.css';
 require_once __DIR__ . '/../../includes/header.php';
 ?>
