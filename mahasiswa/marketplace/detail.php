@@ -19,6 +19,7 @@ if (!$produk) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
     $aksi   = $_POST['aksi'] ?? 'beli';
     $jumlah = max(1, min((int)$produk['stok'], (int)($_POST['jumlah'] ?? 1)));
 
