@@ -77,6 +77,7 @@ require_once __DIR__ . '/../../includes/header.php';
     </div>
 
     <form method="post" action="detail.php?id=<?= (int)$produk['id'] ?>">
+        <?= csrf_field() ?>
       <div style="display:flex;align-items:center">
         <span style="font-weight:700">Jumlah</span>
         <div class="mp-qty">
