@@ -4,7 +4,6 @@ require_once __DIR__ . '/../../includes/db.php';
 
 $user = require_login();
 $persen = (float) get_setting('biaya_layanan_persen', '5');
-$biayaLayanan = (int) round($subtotal * $persen / 100);
 
 $items = [];
 $mode = $_GET['mode'] ?? 'direct';
@@ -35,6 +34,7 @@ $subtotal = 0;
 foreach ($items as $it) {
     $subtotal += (int)$it['produk']['harga'] * (int)$it['jumlah'];
 }
+$biayaLayanan = (int) round($subtotal * $persen / 100);
 $total = $subtotal + $biayaLayanan;
 $error = '';
 
