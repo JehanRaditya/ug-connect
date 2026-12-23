@@ -16,6 +16,10 @@ $sekarang = str_replace('user_form.php', 'users.php', $_SERVER['SCRIPT_NAME']);
   <title><?= e($page_title ?? 'UG Connect') ?> - <?= e(get_setting('nama_situs', 'UG Connect')) ?></title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="<?= e(url('assets/style.css')) ?>">
+
+  <?php if (!empty($page_css)): ?>
+      <link rel="stylesheet" href="<?= e(url($page_css)) ?>">
+  <?php endif; ?>
 </head>
 <body>
 <?php if ($me): ?>
