@@ -3,7 +3,8 @@ require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/db.php';
 
 $user = require_login();
-$biayaLayanan = 2000;
+$persen = (float) get_setting('biaya_layanan_persen', '5');
+$biayaLayanan = (int) round($subtotal * $persen / 100);
 
 $items = [];
 $mode = $_GET['mode'] ?? 'direct';
