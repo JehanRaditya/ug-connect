@@ -1,0 +1,118 @@
+.md {
+  color: #4a3470;
+}
+
+.md h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.md .md-sub {
+  font-size: 13px;
+  color: #6b5b86;
+  margin: 4px 0 16px;
+}
+
+.md .md-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.md .md-box {
+  background: #fff;
+  border: 1px solid #e2d6f3;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 12px;
+}
+
+.md .md-stats b {
+  display: block;
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+.md .md-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.md .md-tabs a {
+  background: #d9c9f0;
+  color: #4a3470;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.md .md-tabs a.on {
+  background: #4a3470;
+  color: #fff;
+}
+
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.md th {
+  background: #4a3470;
+  color: #fff;
+  text-align: left;
+  padding: 10px;
+}
+
+.md td {
+  padding: 10px;
+  border-bottom: 1px solid #e2d6f3;
+  vertical-align: middle;
+}
+
+.md .md-st {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e8defa;
+}
+
+.md .md-st.baru {
+  background: #4a3470;
+  color: #fff;
+}
+
+.md .md-st.ditinjau {
+  background: #d9c9f0;
+}
+
+.md form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.md form button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  color: #4a3470;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .md .md-stats {
+    grid-template-columns: 1fr;
+  }
+}
