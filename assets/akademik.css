@@ -1,0 +1,148 @@
+/* UG Connect - gaya tambahan modul Akademik (nomor 3).
+   Memakai variabel warna dari style.css dan semua class diberi awalan "ak-"
+   supaya tidak bentrok dengan modul lain. style.css sendiri tidak diubah. */
+
+/* ---------- Judul halaman dan tab ---------- */
+.ak-judul{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ak-judul h2{margin-bottom:2px}
+.ak-judul p{margin:0;color:var(--teks-redup)}
+.ak-judul .btn{margin-top:0}
+.ak-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.ak-tabs a{padding:9px 18px;border-radius:var(--radius);background:var(--ungu-muda);color:var(--ungu);text-decoration:none;font-weight:700}
+.ak-tabs a:hover{background:var(--ungu-sedang);color:var(--putih)}
+.ak-tabs a.aktif{background:var(--ungu);color:var(--putih)}
+.ak-redup{color:var(--teks-redup)}
+.ak-kecil{font-size:13px}
+.ak-kosong{padding:14px 12px;border-radius:var(--radius);background:var(--ungu-pucat);color:var(--teks-redup);text-align:center}
+.ak-card-judul{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.ak-card-judul h3{margin:0}
+.ak-card-judul a{font-size:13px}
+
+/* ---------- Tata letak ---------- */
+.ak-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ak-tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ak-utama{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.ak-dua .card,.ak-tiga .card,.ak-utama .card{margin-bottom:0}
+.ak-dua,.ak-tiga,.ak-utama{margin-bottom:16px}
+
+/* ---------- Statistik dashboard ---------- */
+.ak-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.ak-stat{display:flex;align-items:center;gap:14px;background:var(--putih);border:1px solid var(--ungu-muda);border-radius:var(--radius-besar);padding:16px 18px}
+.ak-stat-ikon{width:46px;height:46px;border-radius:50%;background:var(--ungu-muda);color:var(--ungu);display:grid;place-items:center;flex-shrink:0}
+.ak-stat-ikon .icon{width:22px;height:22px}
+.ak-stat small{display:block;color:var(--teks-redup);font-size:13px}
+.ak-stat strong{display:block;font-size:22px;color:var(--ungu);line-height:1.2}
+.ak-banner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ak-banner h2{margin-bottom:4px}
+.ak-banner p{margin:0}
+
+/* ---------- Daftar item ---------- */
+.ak-item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ungu-pucat);border-radius:var(--radius);padding:10px 14px;margin-top:8px}
+.ak-item-teks{min-width:0}
+.ak-item-teks strong{display:block;color:var(--teks)}
+.ak-item-teks span{display:block;font-size:13px;color:var(--teks-redup)}
+.ak-item-aksi{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.ak-item-aksi form{margin:0;display:inline}
+.ak-item.ak-selesai .ak-item-teks strong{text-decoration:line-through;color:var(--teks-redup)}
+.ak-jam{font-weight:700;color:var(--ungu);white-space:nowrap}
+
+/* ---------- Badge tambahan ---------- */
+.ak-prio-rendah{background:var(--putih);border:1px solid var(--ungu-muda);color:var(--teks-redup)}
+.ak-telat{background:var(--bahaya);color:var(--putih)}
+.ak-badge-hijau{background:#d9f2de;color:#14532d}
+.ak-badge-merah{background:#fbdcda;color:#7f1d1d}
+.ak-badge-abu{background:#ece8f3;color:var(--teks-redup)}
+
+/* ---------- Banner bentrok dan pengingat ---------- */
+.ak-peringatan{background:var(--ungu-muda);border-radius:var(--radius-besar);padding:20px;margin-bottom:16px}
+.ak-peringatan h3{margin-bottom:6px}
+.ak-peringatan p{margin:0 0 6px}
+.ak-peringatan .btn{margin-top:8px}
+.ak-aman{background:#e8f6ec;border-radius:var(--radius-besar);padding:16px 20px;margin-bottom:16px;color:#14532d}
+.ak-aman strong{display:block}
+.ak-pengingat{border-left:5px solid var(--ungu);background:var(--putih);border-radius:var(--radius);padding:12px 16px;margin-bottom:16px;border-top:1px solid var(--ungu-muda);border-right:1px solid var(--ungu-muda);border-bottom:1px solid var(--ungu-muda)}
+.ak-pengingat ul{margin:6px 0 0;padding-left:20px}
+
+/* ---------- Rencana pengerjaan ---------- */
+.ak-rencana{list-style:none;margin:0;padding:0}
+.ak-rencana li{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--ungu-muda)}
+.ak-rencana li:last-child{border-bottom:0}
+.ak-rencana .ak-hari{font-weight:700;color:var(--ungu)}
+
+/* ---------- Kalender planner ---------- */
+.ak-kal-kepala{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.ak-kal-kepala strong{color:var(--ungu);font-size:17px}
+.ak-kal-nav{display:inline-grid;place-items:center;width:40px;height:36px;border-radius:var(--radius);background:var(--ungu-muda);color:var(--ungu);text-decoration:none;font-weight:800}
+.ak-kal-nav:hover{background:var(--ungu-sedang);color:var(--putih)}
+.ak-kal{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center}
+.ak-kal th{background:transparent;color:var(--teks-redup);font-size:13px;text-align:center;border:0;padding:6px 0}
+.ak-kal td{border:0;padding:3px 0;text-align:center}
+.ak-tgl{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:14px}
+.ak-tgl.luar{color:#a79db8}
+.ak-tgl.dl{background:var(--ungu-muda);color:var(--ungu);font-weight:700}
+.ak-tgl.ini{background:var(--ungu);color:var(--putih);font-weight:700}
+.ak-tgl.ini.dl{box-shadow:0 0 0 3px var(--ungu-muda)}
+.ak-legenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--teks-redup)}
+.ak-titik{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.ak-titik.ini{background:var(--ungu)}
+.ak-titik.dl{background:var(--ungu-muda);border:1px solid var(--ungu-sedang)}
+.ak-minggu{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;align-items:start}
+.ak-minggu dt{font-weight:700;color:var(--ungu);padding-top:7px}
+.ak-minggu dd{margin:0;display:flex;gap:6px;flex-wrap:wrap}
+.ak-chip{display:inline-block;padding:6px 12px;border-radius:var(--radius);background:var(--ungu-muda);color:var(--ungu);font-size:14px}
+.ak-chip.dl{background:var(--ungu);color:var(--putih)}
+
+/* ---------- Formulir ---------- */
+.ak-form-baris{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px}
+.ak-form-aksi{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ak-sebaris{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-weight:600}
+.ak-sebaris select,.ak-sebaris input{display:inline-block;width:auto;margin:0}
+.ak-saring{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.ak-saring label{margin:0}
+.ak-saring select,.ak-saring input{min-width:160px}
+.ak-saring button{margin:0}
+td form{margin:0;display:inline}
+td .btn-kecil{margin:0 2px 0 0}
+.ak-tabel-aksi{white-space:nowrap}
+.ak-nilai-input{width:90px;margin:0}
+
+/* ---------- Progres ---------- */
+progress.ak-progres{width:100%;height:10px;accent-color:var(--ungu);border:0;border-radius:99px;margin-top:4px}
+
+/* ---------- Pengumuman ---------- */
+.ak-filter{display:flex;gap:8px;flex-wrap:wrap}
+.ak-filter a{padding:6px 16px;border-radius:99px;background:var(--ungu-muda);color:var(--ungu);text-decoration:none;font-weight:700;font-size:14px}
+.ak-filter a.aktif{background:var(--ungu);color:var(--putih)}
+.ak-pengumuman{background:var(--ungu-pucat);border-radius:var(--radius);padding:12px 16px;margin-top:10px}
+.ak-pengumuman strong{display:block;color:var(--ungu)}
+.ak-pengumuman p{margin:2px 0 4px}
+.ak-pengumuman small{color:var(--teks-redup)}
+
+/* ---------- Nilai ---------- */
+.ak-ip{display:flex;gap:24px;flex-wrap:wrap;margin:8px 0 12px}
+.ak-ip div{background:var(--ungu-pucat);border-radius:var(--radius);padding:10px 16px}
+.ak-ip small{display:block;color:var(--teks-redup)}
+.ak-ip strong{font-size:22px;color:var(--ungu)}
+
+@media (max-width:900px){
+  .ak-dua,.ak-tiga,.ak-utama{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ak-rencana li{grid-template-columns:1fr;gap:2px}
+  .ak-item{flex-direction:column;align-items:flex-start}
+}
+.ak-sebaris label{margin:0;font-weight:600}
+
+/* ---------- Perbaikan dari masukan teman (19 Des 2026) ---------- */
+/* Kartu Upcoming event: tombol selebar kartu di bagian bawah, seperti mockup */
+.ak-event{display:flex;flex-direction:column}
+.ak-event p{margin:0 0 16px}
+.ak-event .btn{margin-top:auto;display:block;width:100%;text-align:center;padding:12px 18px}
+/* Kartu bertumpuk dalam satu kolom diberi jarak */
+.ak-utama>div{display:flex;flex-direction:column;gap:16px}
+/* Unggah foto di tab KRS */
+.ak-aksi-krs{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ak-foto-krs{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:14px;border-radius:var(--radius);background:var(--ungu-pucat)}
+.ak-foto-krs form{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ak-foto-pratinjau{width:72px;height:96px;border-radius:8px;background:var(--ungu-muda);color:var(--ungu);display:grid;place-items:center;text-align:center;font-size:12px;overflow:hidden;flex-shrink:0}
+.ak-foto-pratinjau img{width:100%;height:100%;object-fit:cover}
