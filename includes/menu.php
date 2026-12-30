@@ -45,7 +45,6 @@ function menu_items(string $role): array
             ['Kelola Pengumuman', 'admin/pengumuman/', 'bell'],
             ['Kelola Event',      'admin/event.php',      'calendar'],
             ['Moderasi',          'admin/moderasi/',   'shield'],
-            ['Laporan Transaksi', 'admin/laporan/',    'bar-chart'],
             ['Pengaturan',        'admin/settings.php',   'settings'],
         ],
         'dosen' => [
@@ -54,7 +53,7 @@ function menu_items(string $role): array
             ['Materi dan Tugas', 'dosen/materi.php',    'message-square'],
             ['Penilaian',        'dosen/penilaian.php', 'check-square'],
             ['Presensi',         'dosen/presensi/',  'calendar'],
-            ['Profile',          'profile.php',      'user'],
+            ['Profil',          'profile.php',      'user'],
         ],
         default => [
             ['Dashboard',         'mahasiswa/dashboard.php',   'grid'],
@@ -64,7 +63,7 @@ function menu_items(string $role): array
             ['Campus Event',      'event/index.php',       'star'],
             ['Student Community', 'mahasiswa/community/',   'users'],
             ['Marketplace',       'mahasiswa/marketplace/', 'shopping-bag'],
-            ['Profile',           'profile.php',            'user'],
+            ['Profil',           'profile.php',            'user'],
         ],
     };
 }

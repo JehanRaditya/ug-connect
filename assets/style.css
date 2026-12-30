@@ -13,22 +13,22 @@ a{color:var(--ungu);font-weight:600}
 
 /* Layout */
 .layout{display:flex;min-height:100vh}
-.sidebar{width:232px;flex-shrink:0;background:var(--ungu);color:var(--putih);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.sidebar{position:sticky;top:0;height:100vh;width:232px;flex-shrink:0;background:var(--ungu);color:var(--putih);padding:20px 12px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .brand{font-weight:800;font-size:18px;padding:0 10px 8px}
 .sidebar .badge{align-self:flex-start;margin:0 10px 10px}
-.menu{display:flex;flex-direction:column;gap:4px}
+.menu{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overflow-y:auto;padding-right:2px}
 .menu a{display:flex;align-items:center;gap:10px;color:var(--putih);text-decoration:none;padding:10px 12px;border-radius:var(--radius);white-space:nowrap}
 .menu a:hover{background:rgba(255,255,255,.12)}
 .menu a.aktif{background:var(--ungu-muda);color:var(--ungu)}
 .menu a.belum{opacity:.55;cursor:default}
 .icon{width:18px;height:18px;flex-shrink:0}
-.sidebar form{margin-top:auto}
-.sidebar .btn{width:100%;background:transparent;border:1px solid var(--ungu-sedang)}
+.sidebar form{margin-top:auto;padding-top:12px;flex-shrink:0}
+.sidebar .btn{width:100%;margin-top:0;background:transparent;border:1px solid var(--ungu-sedang)}
 .isi{flex:1;min-width:0}
 .topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:16px 28px 0}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--ungu-muda);color:var(--ungu);display:grid;place-items:center;font-weight:700}
 .konten{max-width:1080px;padding:20px 28px 40px}
-.tamu{max-width:560px;margin:auto;padding:40px 16px}
+.tamu{max-width:none;width:100%;margin:0;padding:0}
 
 /* Kartu dan grid */
 .card{background:var(--putih);border:1px solid var(--ungu-muda);border-radius:var(--radius-besar);padding:20px;margin-bottom:16px;overflow-x:auto}
@@ -62,11 +62,43 @@ th{background:var(--ungu-pucat);color:var(--ungu)}
 .success{background:#d9f2de;color:#14532d}
 .error{background:#fbdcda;color:#7f1d1d}
 
-@media (max-width:760px){
-  .layout{display:block}
-  .sidebar{width:auto;padding:12px}
-  .menu{flex-direction:row;overflow-x:auto}
-  .sidebar form .btn{margin-top:4px}
-  .topbar,.konten{padding-left:16px;padding-right:16px}
+/* Halaman Login (2 kolom sesuai mockup, tanpa registrasi mandiri) */
+.login-shell{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--putih)}
+.login-brand{background:var(--ungu);color:var(--putih);padding:48px 56px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.login-brand-head{display:flex;align-items:center;gap:14px}
+.login-brand-logo{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:800;font-size:16px;flex-shrink:0}
+.login-brand-sub{font-size:13px;color:rgba(255,255,255,.8)}
+.login-brand h1{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.15;color:var(--putih)}
+.login-brand p{margin:0;color:rgba(255,255,255,.85);max-width:46ch}
+.login-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.login-pill{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--putih);font-size:13px;font-weight:600}
+.login-panel{display:flex;align-items:center;justify-content:center;padding:40px 32px;background:var(--putih)}
+.login-box{width:100%;max-width:400px}
+.login-box h2{margin:0 0 6px;font-size:28px}
+.login-subtitle{margin:0 0 20px;color:var(--teks-redup);font-size:14px}
+.login-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 18px;font-size:13px}
+.login-submit{width:100%;margin-top:4px}
+.login-admin-note{margin-top:18px;text-align:center;font-size:13px;color:var(--teks-redup)}
+
+/* Perapihan Card Campus Event */
+.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
+.event-card{background:var(--putih);border:1px solid var(--ungu-muda);border-radius:var(--radius-besar);padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}
+.event-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.event-card-top>*{flex-shrink:0}
+.event-card-footer{margin-top:auto;padding-top:14px;border-top:1px solid var(--ungu-pucat);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.event-card-footer .btn,.event-card-footer button{margin-top:0;flex-shrink:0}
+
+@media (max-width:900px){
+  .login-shell{grid-template-columns:1fr}
+  .login-brand{padding:32px 24px}
+  .login-panel{padding:32px 20px}
 }
 
+@media (max-width:760px){
+  .layout{display:block}
+  .sidebar{position:static;height:auto;width:auto;padding:12px;overflow:visible}
+  .menu{flex-direction:row;overflow-x:auto;flex:none}
+  .sidebar form{padding-top:6px}
+  .sidebar form .btn{margin-top:0}
+  .topbar,.konten{padding-left:16px;padding-right:16px}
+}
