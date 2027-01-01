@@ -58,7 +58,10 @@ require_once __DIR__ . '/../../includes/header.php';
       <div class="mp-card">
         <div class="mp-thumb">
           <?php if (!empty($item['foto'])): ?>
-            <img src="<?= htmlspecialchars($item['foto'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($item['nama'], ENT_QUOTES, 'UTF-8') ?>">
+            <img
+              src="<?= htmlspecialchars(url('uploads/produk/' . basename($item['foto'])), ENT_QUOTES, 'UTF-8') ?>"
+              alt="<?= htmlspecialchars($item['nama'], ENT_QUOTES, 'UTF-8') ?>"
+            >
           <?php else: ?>
             📦
           <?php endif; ?>
